@@ -1,78 +1,71 @@
 # TUXSENPAI — VOID//SIGNAL
 
-A dark, minimal Linux desktop rice built around **Hyprland**.
+Hey! This is my personal Linux desktop setup, built around **Hyprland**.
 
-Electric cyan, ultraviolet and orange accents over an Obsidian-dark base. VOID//SIGNAL is a personal desktop configuration that you can use as a starting point, customise, and make your own.
+I wanted something dark and clean without making the desktop feel lifeless, so I went with an Obsidian-dark base and a few electric cyan, purple and orange accents. This repo is where I keep the configs, scripts and wallpapers that bring it together.
 
-> **Important:** This repository contains configuration files, scripts and wallpapers. It is not an installer and it does not install system packages or configure your machine automatically. Read the notes below before copying anything.
+If you like the look, feel free to try it, change things around and make it your own. Just don't copy everything blindly — a few commands and app choices are specific to my setup.
 
-## Preview
+## A look at the desktop
 
-_Add your desktop screenshots here._
+_Screenshots coming soon._
 
-Suggested screenshots:
-- Full desktop with Waybar visible
-- Rofi application launcher
-- Ghostty terminal and Starship prompt
-- A few of the included wallpapers
+I'll add desktop, launcher and terminal screenshots here once I've got the shots I want.
 
-## Features
+## What's in here?
 
-- **Hyprland:** Lua-based configuration, animations, rounded corners, gaps, window rules and workspace controls
-- **Waybar:** top panel with workspaces, clock, audio, network, CPU, memory and tray
-- **Ghostty:** terminal appearance and shell integration
-- **Zsh + Starship:** shell setup and prompt
-- **Rofi:** application launcher and run prompt with VOID//SIGNAL themes
-- **Fastfetch:** terminal system information and custom logo
-- **Wallpapers:** included VOID//SIGNAL wallpaper collection
-- **Wallpaper scripts:** start the wallpaper daemon and rotate through the collection
-- **GTK settings:** dark desktop preferences
+- **Hyprland** — my window manager setup, animations, gaps, window rules and keybindings
+- **Waybar** — a top bar for workspaces, clock, audio, network and system usage
+- **Ghostty** — terminal config
+- **Zsh + Starship** — shell and prompt
+- **Rofi** — app launcher and command runner, with the included themes
+- **Fastfetch** — system info and logo
+- **Wallpapers** — the VOID//SIGNAL wallpaper collection, plus scripts to switch between them
+- **GTK settings** — dark theme preferences
 
-## Requirements
+## Before you start
 
-You need a working **Linux + Wayland + Hyprland** setup first.
+You'll need a working **Linux + Wayland + Hyprland** desktop. This repo only provides my config files; it won't install packages or set up Hyprland for you.
 
-### Main components
+The main things I use are:
 
-- Hyprland with support for the configuration format you choose
+- Hyprland
 - Waybar
 - Ghostty
 - Rofi
 - Zsh and Starship
 - Fastfetch
-- `awww` wallpaper daemon/client
+- `awww` for wallpapers
 
-### Utilities used by keybindings or startup
+A few keybindings and startup commands also use:
 
-- `mako` — notifications
-- `yazi` — terminal file manager
-- `playerctl` / `playerctld` — media controls
-- `wlogout` — logout and power menu
-- `cursor-clip` — clipboard utility
-- `hyprsnap` — screenshot/region capture command
-- `brightnessctl` — brightness keys
-- `wpctl` — audio controls (normally provided by WirePlumber)
-- `chrome` — the browser command configured in the Lua file
-- `whatly` — optional custom command currently bound to `SUPER + Q`
+- `mako` for notifications
+- `yazi` as the file manager
+- `playerctl` / `playerctld` for media keys
+- `wlogout` for the power menu
+- `cursor-clip` for clipboard actions
+- `hyprsnap` for area screenshots
+- `brightnessctl` for screen brightness
+- `wpctl` for audio controls
+- `chrome` as the browser command
+- `whatly` for one personal shortcut
 
-Some utilities are optional. If you do not use one, change or remove its keybinding/autostart entry before using the configuration. Your own browser, terminal, file manager and notification daemon may have different command names.
+You don't need every optional tool. If you don't use one, just change or remove the related line in the config. Install packages using whatever method makes sense for your distro — I'm keeping this repo package-manager independent.
 
-**No package-manager commands are provided here:** install the required components using the method appropriate for your Linux distribution.
+## Getting it on your system
 
-## Installation
-
-### 1. Clone the repository
+### 1. Grab the repo
 
 ```sh
 git clone https://github.com/tuxsenpai/TUXSENPAI-VOID-SIGNAL.git
 cd TUXSENPAI-VOID-SIGNAL
 ```
 
-### 2. Back up your current configuration
+### 2. Back up your current configs
 
-Applying the files can replace files with matching names in your home directory. Back up your existing configuration before continuing.
+Please don't skip this if you already have a desktop setup you care about. Some files in this repo have the same names as files you may already use.
 
-For example:
+Here's a simple backup of the folders this rice touches:
 
 ```sh
 backup="$HOME/voidsignal-backup-$(date +%Y%m%d-%H%M%S)"
@@ -83,11 +76,9 @@ mkdir -p "$backup"
 [ ! -e "$HOME/Pictures/Wallpapers/VoidSignal" ] || cp -a "$HOME/Pictures/Wallpapers/VoidSignal" "$backup/"
 ```
 
-Keep the backup somewhere safe. The commands below copy the repository's configuration into your home directory and may overwrite matching files.
+### 3. Copy the files
 
-### 3. Copy the configuration
-
-Run these commands from the cloned repository directory:
+Run this from inside the cloned repo:
 
 ```sh
 mkdir -p "$HOME/.config" "$HOME/.local" "$HOME/Pictures/Wallpapers"
@@ -98,20 +89,20 @@ cp -a .zshrc "$HOME/.zshrc"
 chmod +x "$HOME/.local/bin/voidsignal-wallpaper-next" "$HOME/.local/bin/voidsignal-wallpaper-start"
 ```
 
-If you do not want to replace your current Zsh setup, skip the `cp -a .zshrc "$HOME/.zshrc"` line and manually merge the settings you want.
+That last `.zshrc` command replaces your current Zsh config. If you've already got your own setup, leave that line out and copy over only the bits you want.
 
-### 4. Choose your Hyprland configuration
+### 4. Pick the Hyprland config you want to use
 
-This repository includes two examples:
+There are two config examples in the repo:
 
-- `~/.config/hypr/hyprland.lua` — the main, feature-rich Lua configuration used by this rice. It uses the Hyprland Lua API.
-- `~/.config/hypr/hyprland.conf` — a smaller, traditional Hyprland configuration example with a different and more limited set of keybindings.
+- `hyprland.lua` — this is the main config I use for VOID//SIGNAL. It uses Hyprland's Lua API.
+- `hyprland.conf` — a smaller, traditional config with a separate, basic set of keybindings.
 
-Use the format supported and selected by your Hyprland setup. **Do not try to load both as if they were one configuration.** If your setup uses the Lua configuration, make sure Hyprland is configured to load that Lua entry point. If you use the traditional `hyprland.conf`, review its bindings separately; the keybind reference below describes the Lua configuration.
+Use the one your Hyprland setup is actually loading. They are two alternatives, not files you should load together. The keybinding list below is for **`hyprland.lua`**.
 
-### 5. Review personal settings before logging in
+### 5. Change my app choices to yours
 
-Open `~/.config/hypr/hyprland.lua` and adjust the commands near the top:
+Open `~/.config/hypr/hyprland.lua`. Near the top you'll find these:
 
 ```lua
 local terminal = "ghostty"
@@ -121,127 +112,111 @@ local launcher = "rofi -show drun -show-icons"
 local runner = "rofi -show run"
 ```
 
-Change these values to applications installed on your system. Also review the `SUPER + Q` binding: it currently runs `/usr/sbin/whatly`, which is a personal/optional command and may not exist on your machine.
+Swap the commands for the apps you actually have installed. Also check the `SUPER + Q` shortcut: it runs `/usr/sbin/whatly`, which is just a personal command on my machine. Remove it or point it somewhere useful on yours.
 
-Check your monitor scaling, keyboard layout, autostart commands and any optional utilities. The Lua configuration currently sets a US keyboard layout and uses automatic monitor selection.
+Have a look at the monitor, scaling, keyboard layout and autostart settings too. I've left the keyboard layout as US and the monitor on automatic detection, so you may want to change those.
 
-### 6. Wallpaper setup
+## Keybindings
 
-The included wallpaper scripts expect this directory:
+These are the shortcuts from my **Lua config**. `SUPER` is the Windows/Super key.
+
+### Apps and actions
+
+| Shortcut | What it does |
+| --- | --- |
+| `SUPER + ENTER` | Open Ghostty |
+| `SUPER + E` | Open Yazi in Ghostty |
+| `SUPER + B` | Open Chrome |
+| `SUPER + Q` | Run my optional `whatly` command |
+| `SUPER + SPACE` | Open the Rofi app launcher |
+| `ALT + SPACE` | Open the Rofi command runner |
+| `SUPER + V` | Launch `cursor-clip` |
+| `SUPER + P` | Select an area with `hyprsnap` |
+| `SUPER + Z` | Switch to the next wallpaper |
+| `SUPER + ESC` | Open the `wlogout` menu |
+| `SUPER + C` | Close the focused window |
+
+### Windows
+
+| Shortcut | What it does |
+| --- | --- |
+| `SUPER + A / D / W / S` | Focus the window left / right / up / down |
+| `SUPER + SHIFT + A / D / W / S` | Move the window left / right / up / down |
+| `SUPER + T` | Toggle floating mode |
+| `SUPER + F` | Toggle maximised fullscreen |
+
+### Workspaces
+
+| Shortcut | What it does |
+| --- | --- |
+| `SUPER + 1 ... 0` | Switch to workspaces 1–10 (`0` is 10) |
+| `SUPER + SHIFT + 1 ... 0` | Send the focused window to workspaces 1–10 |
+| `SUPER + X` | Show or hide the `magic` special workspace |
+| `SUPER + SHIFT + X` | Send the focused window to the `magic` special workspace |
+| `SUPER + mouse wheel` | Move through existing workspaces |
+
+### Mouse and touchpad
+
+| Gesture | What it does |
+| --- | --- |
+| `SUPER + left-click + drag` | Move a window |
+| `SUPER + right-click + drag` | Resize a window |
+| Three-finger horizontal swipe | Switch workspace |
+
+### Media and hardware keys
+
+| Key | What it does |
+| --- | --- |
+| Volume up / down | Change output volume |
+| Volume mute | Toggle output mute |
+| Microphone mute | Toggle input mute |
+| Brightness up / down | Change screen brightness |
+| Play / pause | Toggle media playback |
+| Previous / next | Change track |
+
+Media controls need `playerctl`; audio controls use `wpctl`; brightness controls use `brightnessctl`.
+
+## Wallpapers
+
+The wallpaper scripts look here:
 
 ```text
 ~/Pictures/Wallpapers/VoidSignal
 ```
 
-The installation commands above copy the included wallpaper folder to that location. The startup script launches `awww-daemon`, waits for it to respond, and applies the saved wallpaper (or the first available image). The next-wallpaper script cycles through PNG, JPG, JPEG and WebP images.
+The copy step above puts the included collection there. The startup script starts `awww-daemon` and restores the last wallpaper if it can; otherwise it uses the first image it finds. The next script cycles through PNG, JPG, JPEG and WebP files.
 
-If you use the Lua configuration, wallpaper startup is already included in its Hyprland start hook. If you use the traditional `hyprland.conf`, add the wallpaper startup script to your own autostart section after installing and testing `awww`.
-
-To test the scripts manually:
+You can try them manually:
 
 ```sh
 ~/.local/bin/voidsignal-wallpaper-start
 ~/.local/bin/voidsignal-wallpaper-next
 ```
 
-## Keybindings
+If you're using my Lua config, wallpaper startup is already in the Hyprland start hook. With the traditional config, add the startup script to your own autostart after you've installed and tested `awww`.
 
-The following reference is for **`hyprland.lua`**. `SUPER` means the Windows/Super key. These bindings can be changed in the `KEYBINDINGS` section of that file.
+## Making it yours
 
-### Applications
+A few places to start:
 
-| Shortcut | Action |
-| --- | --- |
-| `SUPER + ENTER` | Open Ghostty |
-| `SUPER + E` | Open Yazi in Ghostty |
-| `SUPER + B` | Open Chrome (change the browser command if needed) |
-| `SUPER + Q` | Run `/usr/sbin/whatly` (optional custom command) |
-| `SUPER + SPACE` | Open Rofi application launcher |
-| `ALT + SPACE` | Open Rofi command runner |
-| `SUPER + V` | Launch `cursor-clip` |
-| `SUPER + P` | Capture an area with `hyprsnap` |
-| `SUPER + Z` | Switch to the next wallpaper |
-| `SUPER + ESC` | Open `wlogout` power menu |
-| `SUPER + C` | Close the active window |
+- **Hyprland:** change colours, gaps, animations and shortcuts in `~/.config/hypr/hyprland.lua`.
+- **Waybar:** edit `~/.config/waybar/config.jsonc` for modules and `styles.css` for appearance.
+- **Rofi:** themes and launcher settings live in `~/.config/rofi/`.
+- **Ghostty:** edit `~/.config/ghostty/config.ghostty`.
+- **Starship:** edit `~/.config/starship.toml`.
+- **Wallpapers:** drop your own PNG, JPG, JPEG or WebP images into the wallpaper folder.
 
-### Window management
+After changing Hyprland settings, reload the config or restart your session if needed. Some environment and startup changes only take effect after logging in again.
 
-| Shortcut | Action |
-| --- | --- |
-| `SUPER + A / D / W / S` | Move focus left / right / up / down |
-| `SUPER + SHIFT + A / D / W / S` | Move the active window left / right / up / down |
-| `SUPER + T` | Toggle floating mode |
-| `SUPER + F` | Toggle maximised fullscreen |
+## If something doesn't work
 
-### Workspaces
+- **A shortcut does nothing?** Check that the command behind it is installed. Some commands, especially `whatly`, `hyprsnap` and `cursor-clip`, are personal extras.
+- **Browser or file manager won't open?** Change the `browser` or `fileManager` command near the top of `hyprland.lua`.
+- **Wallpaper stays the same?** Make sure `awww-daemon` is running, `awww query` works and the wallpaper folder has images in it.
+- **Waybar is missing?** Check that Waybar is installed and that the config and CSS paths in the Lua startup hook are correct.
+- **Something went wrong after copying?** Restore your backup and copy the configs over one at a time. That makes it much easier to find the problem.
 
-| Shortcut | Action |
-| --- | --- |
-| `SUPER + 1 ... 0` | Switch to workspaces 1–10 (`0` is workspace 10) |
-| `SUPER + SHIFT + 1 ... 0` | Move the active window to workspaces 1–10 |
-| `SUPER + X` | Toggle the `magic` special workspace |
-| `SUPER + SHIFT + X` | Move the active window to the `magic` special workspace |
-| `SUPER + mouse wheel` | Cycle through existing workspaces |
-
-### Mouse and touchpad
-
-| Shortcut / gesture | Action |
-| --- | --- |
-| `SUPER + left-click + drag` | Move a window |
-| `SUPER + right-click + drag` | Resize a window |
-| Three-finger horizontal swipe | Switch workspace |
-
-### Media, audio and brightness keys
-
-| Key | Action |
-| --- | --- |
-| Volume up / down | Change default output volume |
-| Volume mute | Toggle output mute |
-| Microphone mute | Toggle default input mute |
-| Brightness up / down | Adjust screen brightness |
-| Play / pause | Toggle media playback |
-| Previous / next | Control media playback |
-
-Media keys require `playerctl`; audio keys use `wpctl`; brightness keys use `brightnessctl`.
-
-## What gets installed where?
-
-The repository mirrors paths under your home directory:
-
-| Repository path | Destination |
-| --- | --- |
-| `.config/hypr/` | `~/.config/hypr/` |
-| `.config/waybar/` | `~/.config/waybar/` |
-| `.config/ghostty/` | `~/.config/ghostty/` |
-| `.config/rofi/` | `~/.config/rofi/` |
-| `.config/fastfetch/` | `~/.config/fastfetch/` |
-| `.config/starship.toml` | `~/.config/starship.toml` |
-| `.local/bin/` | `~/.local/bin/` |
-| `Pictures/Wallpapers/VoidSignal/` | `~/Pictures/Wallpapers/VoidSignal/` |
-| `.zshrc` | `~/.zshrc` |
-
-Other included GTK and environment settings are copied under their matching `~/.config` paths as well.
-
-## Customisation
-
-- **Colours and appearance:** edit the Hyprland, Waybar, Ghostty and Rofi configuration files under `~/.config`.
-- **Keybindings:** edit the `KEYBINDINGS` section in `hyprland.lua`. Replace optional commands with applications available on your system.
-- **Waybar:** change module order, clock format and styling in `waybar/config.jsonc` and `waybar/styles.css`.
-- **Rofi:** choose or edit the theme files in `~/.config/rofi/`.
-- **Wallpapers:** add your own PNG, JPG, JPEG or WebP images to `~/Pictures/Wallpapers/VoidSignal`.
-- **Terminal and prompt:** customise `~/.config/ghostty/config.ghostty`, `~/.config/starship.toml` and `~/.zshrc`.
-
-After changing Hyprland settings, reload or restart Hyprland as appropriate. Some environment and startup changes may require a full session restart.
-
-## Troubleshooting
-
-- **A keybinding does nothing:** check that its command is installed and available in `PATH`. The `whatly`, `hyprsnap` and `cursor-clip` commands are optional/personal utilities.
-- **Browser or file manager does not open:** update the `browser` or `fileManager` variables near the top of `hyprland.lua`.
-- **Wallpaper does not change:** confirm that `awww-daemon` is running, `awww query` responds, and images exist in `~/Pictures/Wallpapers/VoidSignal`.
-- **Waybar does not appear:** check that Waybar is installed and inspect its config and style paths in the Lua autostart hook.
-- **A copied config breaks your existing setup:** restore the backup you made before copying, then merge settings gradually.
-
-## Repository structure
+## Folder layout
 
 ```text
 .config/
@@ -263,10 +238,10 @@ Pictures/
 README.md
 ```
 
-## Credits and licensing
+## A note about wallpapers and other assets
 
-This is a personal configuration project. Configuration files, themes, fonts, icons and wallpaper artwork may have different authors and licenses. Check the original license and attribution requirements for each asset before redistributing it. Do not assume that every included wallpaper or third-party theme is covered by one common license.
+This is my personal config, but not every theme, icon, font or wallpaper in it was necessarily made by me. Assets can have their own licences and attribution rules, so please check those before reusing or redistributing them.
 
 ---
 
-Made by **TuxSenpai**. Make it yours.
+Made by **TuxSenpai**. Hope you enjoy it — and feel free to tweak it until it feels like yours.
