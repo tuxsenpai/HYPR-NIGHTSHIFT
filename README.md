@@ -41,14 +41,14 @@ These are my own configs, so expect to make a few changes before using them:
 
 Clone the repository:
 
-```sh
+```zsh
 git clone https://github.com/tuxsenpai/TUXSENPAI-VOID-SIGNAL.git
 cd TUXSENPAI-VOID-SIGNAL
 ```
 
 Back up your existing files before copying anything. For example:
 
-```sh
+```zsh
 backup="$HOME/voidsignal-backup-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$backup"
 [ ! -e "$HOME/.config" ] || cp -a "$HOME/.config" "$backup/"
@@ -59,7 +59,7 @@ mkdir -p "$backup"
 
 Copy only the parts you want:
 
-```sh
+```zsh
 mkdir -p "$HOME/.config" "$HOME/.local" "$HOME/Pictures/Wallpapers"
 cp -a .config/. "$HOME/.config/"
 cp -a .local/. "$HOME/.local/"
@@ -69,7 +69,7 @@ chmod +x "$HOME/.local/bin/voidsignal-wallpaper-start" "$HOME/.local/bin/voidsig
 
 If you also want the shell setup, back up your current file first. This replaces it:
 
-```sh
+```zsh
 cp -a .zshrc "$HOME/.zshrc"
 ```
 
@@ -86,7 +86,7 @@ Use the format supported by your Hyprland setup. Don't load both at once. The tw
 
 The collection is in `Pictures/Wallpapers/VoidSignal/`. The scripts in `.local/bin/` start awww and move to the next supported image. The selected image is stored in your user state directory.
 
-```sh
+```zsh
 ~/.local/bin/voidsignal-wallpaper-start
 ~/.local/bin/voidsignal-wallpaper-next
 ```
