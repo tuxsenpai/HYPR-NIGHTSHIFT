@@ -1,9 +1,19 @@
+# Editor and temporary files
+*.swp
+*.swo
+*~
 *.bak
 *.backup
 *.before-*
 *.log
+
+# Local state and caches
 .cache/
 .local/state/
+.DS_Store
+Thumbs.db
+
+# Local environment and secrets
 .env
 .env.*
 *secret*
