@@ -1,8 +1,5 @@
-# ==========================================
-# TUXSENPAI - ZSH CONFIGURATION
-# ==========================================
-
-HISTFILE="$HOME/.zsh_history"
+# History
+HISTFILE="${ZDOTDIR:-$HOME}/.zsh_history"
 HISTSIZE=10000
 SAVEHIST=10000
 
@@ -17,32 +14,54 @@ setopt INTERACTIVE_COMMENTS
 autoload -Uz compinit
 compinit
 
-# Keybindings
 bindkey -e
 
-# Autosuggestions
-source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+# Optional Zsh plugins
+for plugin in \
+    /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh \
+    /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
+    "$HOME/.local/share/zsh-autosuggestions/zsh-autosuggestions.zsh"; do
+    if [[ -r "$plugin" ]]; then
+        source "$plugin"
+        break
+    fi
+done
 
-# Syntax highlighting (keep near the end)
-source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+# Prompt
+if (( $+commands[starship] )); then
+    eval "$(starship init zsh)"
+fi
 
-# Starship prompt
-eval "$(starship init zsh)"
+# Aliases
+if (( $+commands[eza] )); then
+    alias ls='eza --icons'
+    alias ll='eza -lah --icons'
+fi
 
-# Useful aliases
-alias ll='eza -lah --icons'
-alias ls='eza --icons'
-alias cat='bat'
-alias update='checkupdates'
+if (( $+commands[bat] )); then
+    alias cat='bat'
+fi
 
-# Fastfetch on interactive shell startup
-if [[ -o interactive ]]; then
+# Interactive shell tools
+if [[ -o interactive ]] && (( $+commands[fastfetch] )); then
     fastfetch
 fi
 
-# Zoxide - smart directory navigation
-eval "$(zoxide init zsh)"
+if (( $+commands[zoxide] )); then
+    eval "$(zoxide init zsh)"
+fi
 
-# FZF - fuzzy finder
-source /usr/share/fzf/key-bindings.zsh
-source /usr/share/fzf/completion.zsh
+# FZF (when installed in the standard shared-data location)
+[[ -r /usr/share/fzf/key-bindings.zsh ]] && source /usr/share/fzf/key-bindings.zsh
+[[ -r /usr/share/fzf/completion.zsh ]] && source /usr/share/fzf/completion.zsh
+
+# Syntax highlighting belongs near the end
+for plugin in \
+    /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
+    /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
+    "$HOME/.local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"; do
+    if [[ -r "$plugin" ]]; then
+        source "$plugin"
+        break
+    fi
+done
