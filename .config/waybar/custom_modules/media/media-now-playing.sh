@@ -1,6 +1,7 @@
-#!/usr/bin/env bash
+#!/usr/bin/env sh
 
-zscroll -l 20 \
-    --delay 0.3 \
-    --update-check true \
-    "playerctl metadata --format '{{title}} - {{artist}}'" 2>/dev/null
+if ! command -v playerctl >/dev/null 2>&1; then
+    exit 0
+fi
+
+playerctl metadata --format '{{title}} — {{artist}}' 2>/dev/null
