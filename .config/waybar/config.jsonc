@@ -1,0 +1,73 @@
+[
+  {
+    "layer": "top",
+    "position": "top",
+    "exclusive": true,
+    "height": 38,
+    "margin-top": 8,
+    "margin-left": 14,
+    "margin-right": 14,
+    "modules-left": [
+      "custom/identity",
+      "hyprland/workspaces"
+    ],
+    "modules-center": [
+      "clock"
+    ],
+    "modules-right": [
+      "group/system",
+      "tray"
+    ],
+    "custom/identity": {
+      "format": "󰣇  TUXSENPAI",
+      "tooltip": false
+    },
+    "hyprland/workspaces": {
+      "format": "{icon}",
+      "format-icons": {
+        "active": "◆",
+        "default": "◇",
+        "urgent": "!",
+        "persistent": "◇"
+      },
+      "persistent-workspaces": {
+        "*": 5
+      }
+    },
+    "clock": {
+      "format": "󰥔  {:%H:%M}  |  {:%a, %d %b %Y}",
+      "tooltip": false
+    },
+    "group/system": {
+      "orientation": "horizontal",
+      "modules": [
+        "pulseaudio",
+        "network",
+        "cpu",
+        "memory"
+      ]
+    },
+    "pulseaudio": {
+      "format": "󰕾  {volume}%",
+      "format-muted": "󰖁  MUTED",
+      "tooltip": true
+    },
+    "network": {
+      "format-wifi": "󰖩  {signalStrength}%",
+      "format-ethernet": "󰈀  LAN",
+      "format-disconnected": "󰖪  OFF",
+      "tooltip": true
+    },
+    "cpu": {
+      "format": "󰻠  {usage}%",
+      "tooltip": true
+    },
+    "memory": {
+      "format": "󰍛  {percentage}%",
+      "tooltip": true
+    },
+    "tray": {
+      "spacing": 8
+    }
+  }
+]

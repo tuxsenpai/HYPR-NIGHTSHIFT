@@ -1,0 +1,106 @@
+@define-color void #0b0d14;
+@define-color panel #171b29;
+@define-color cyan #7dcfff;
+@define-color blue #7aa2f7;
+@define-color violet #bb9af7;
+@define-color green #9ece6a;
+@define-color orange #e0af68;
+@define-color white #c0caf5;
+@define-color muted #565f89;
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 11px;
+    font-weight: 600;
+    min-height: 0;
+    border: none;
+    box-shadow: none;
+}
+
+window#waybar {
+    background: transparent;
+    color: @white;
+}
+
+#custom-identity {
+    background: @cyan;
+    color: @void;
+    font-weight: 900;
+    letter-spacing: 1px;
+    padding: 0 16px;
+    margin: 4px 9px 4px 0;
+    border-radius: 10px;
+}
+
+#workspaces {
+    background: @panel;
+    padding: 0 7px;
+    margin: 4px 0;
+    border-radius: 10px;
+}
+
+#workspaces button {
+    color: @muted;
+    background: transparent;
+    padding: 0 9px;
+    margin: 5px 2px;
+    border-radius: 7px;
+}
+
+#workspaces button.active {
+    color: @void;
+    background: @violet;
+}
+
+#workspaces button:hover {
+    color: @cyan;
+    background: #292e42;
+}
+
+#clock {
+    color: @white;
+    background: @panel;
+    border: 1px solid #292e42;
+    padding: 0 18px;
+    margin: 4px 0;
+    border-radius: 10px;
+    letter-spacing: 0.5px;
+}
+
+#group-system {
+    background: @panel;
+    border: 1px solid #292e42;
+    border-radius: 11px;
+    padding: 0 5px;
+    margin: 4px 8px 4px 0;
+}
+
+#pulseaudio,
+#network,
+#cpu,
+#memory {
+    background: transparent;
+    padding: 0 10px;
+    margin: 0;
+}
+
+#pulseaudio { color: @cyan; }
+#network { color: @green; }
+#cpu { color: @orange; }
+#memory { color: @violet; }
+
+#tray {
+    background: @panel;
+    border: 1px solid #292e42;
+    border-radius: 10px;
+    padding: 0 10px;
+    margin: 4px 0;
+}
+
+tooltip {
+    background: @panel;
+    color: @white;
+    border: 1px solid @violet;
+    border-radius: 8px;
+    padding: 6px;
+}

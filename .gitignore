@@ -1,0 +1,11 @@
+*.bak
+*.backup
+*.before-*
+*.log
+.cache/
+.local/state/
+.env
+.env.*
+*secret*
+*token*
+*password*

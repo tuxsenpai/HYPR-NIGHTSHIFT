@@ -1,0 +1,113 @@
+* {
+    bg: #090a10;
+    panel: #11141d;
+    panel-alt: #191e2a;
+    cyan: #83e8f5;
+    violet: #b5a0ff;
+    fg: #e5e9f2;
+    muted: #737e91;
+    urgent: #ff718b;
+
+    background-color: transparent;
+    text-color: @fg;
+    font: "JetBrainsMono Nerd Font 12";
+}
+
+window {
+    width: 760px;
+    height: 490px;
+    location: center;
+    anchor: center;
+    border: 1px;
+    border-color: @violet;
+    border-radius: 10px;
+    background-color: @bg;
+}
+
+mainbox {
+    padding: 24px;
+    spacing: 18px;
+    background-color: @bg;
+    children: [ "inputbar", "message", "listview" ];
+}
+
+inputbar {
+    padding: 17px;
+    spacing: 12px;
+    border: 1px;
+    border-color: @panel-alt;
+    border-radius: 6px;
+    background-color: @panel;
+    children: [ "prompt", "entry" ];
+}
+
+prompt {
+    text-color: @cyan;
+    font: "JetBrainsMono Nerd Font 15";
+}
+
+entry {
+    text-color: @fg;
+    placeholder: "Search the void...";
+    placeholder-color: @muted;
+}
+
+message {
+    padding: 0px 4px;
+}
+
+textbox {
+    text-color: @muted;
+}
+
+listview {
+    columns: 1;
+    lines: 6;
+    fixed-height: true;
+    spacing: 5px;
+    scrollbar: false;
+    background-color: transparent;
+}
+
+element {
+    padding: 11px 13px;
+    spacing: 12px;
+    border-radius: 5px;
+    background-color: transparent;
+}
+
+element normal {
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element alternate {
+    background-color: @panel;
+}
+
+element selected {
+    background-color: @panel-alt;
+    text-color: @cyan;
+    border: 1px;
+    border-color: @violet;
+}
+
+element-icon {
+    size: 25px;
+    background-color: transparent;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color: inherit;
+}
+
+element selected element-text {
+    text-color: @cyan;
+}
+
+error-message {
+    padding: 15px;
+    background-color: @panel;
+    text-color: @urgent;
+}

@@ -1,0 +1,46 @@
+* {
+    bg: #0c0c12;
+    surface: #1d1d2a;
+    border: #b7a1ff;
+    fg: #e5e1f5;
+    muted: #88869b;
+    accent: #b7a1ff;
+    background-color: @bg;
+    text-color: @fg;
+}
+window {
+    width: 42%;
+    border: 1px;
+    border-color: @border;
+    border-radius: 14px;
+    padding: 20px;
+}
+mainbox {
+    children: [inputbar, listview];
+    spacing: 12px;
+}
+inputbar {
+    padding: 10px;
+    background-color: @surface;
+    border-radius: 9px;
+    children: [prompt, entry];
+}
+prompt { text-color: @accent; }
+entry { text-color: @fg; }
+listview {
+    lines: 8;
+    columns: 1;
+    spacing: 5px;
+    fixed-height: false;
+}
+element {
+    padding: 9px;
+    border-radius: 8px;
+    background-color: transparent;
+}
+element selected {
+    background-color: @accent;
+    text-color: #111019;
+}
+element-text { text-color: inherit; }
+element-icon { size: 24px; }

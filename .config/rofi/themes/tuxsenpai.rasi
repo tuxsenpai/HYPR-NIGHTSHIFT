@@ -1,0 +1,220 @@
+* {
+    font: "MesloLGS Nerd Font 11";
+    background: #16161c;
+    foreground: #e5e5ed;
+    selected: #292933;
+    active: #83e8f5;
+    urgent: #ff7a90;
+    border-color: #303039;
+}
+
+window {
+    width: 720px;
+    border: 1px;
+    border-color: #303039;
+    border-radius: 16px;
+    background-color: #16161c;
+    padding: 18px;
+}
+
+mainbox {
+    background-color: transparent;
+    spacing: 14px;
+    children: [inputbar, listview];
+}
+
+inputbar {
+    background-color: #1c1c22;
+    border: 1px;
+    border-color: #303039;
+    border-radius: 10px;
+    padding: 12px;
+    spacing: 10px;
+    children: [prompt, entry];
+}
+
+prompt {
+    text-color: #83e8f5;
+    background-color: transparent;
+}
+
+entry {
+    text-color: #e5e5ed;
+    background-color: transparent;
+    placeholder: "Search applications...";
+    placeholder-color: #777786;
+}
+
+listview {
+    columns: 4;
+    lines: 3;
+    fixed-height: true;
+    cycle: false;
+    spacing: 10px;
+    background-color: transparent;
+    scrollbar: false;
+}
+
+element {
+    background-color: #1c1c22;
+    border: 1px;
+    border-color: #303039;
+    border-radius: 11px;
+    padding: 12px;
+    orientation: vertical;
+    spacing: 8px;
+}
+
+element normal {
+    background-color: #1c1c22;
+    text-color: #b8b8c7;
+}
+
+element selected {
+    background-color: #292933;
+    border-color: #83e8f5;
+    text-color: #83e8f5;
+}
+
+element-icon {
+    size: 36px;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+}
+
+/* Single-column vertical app list */
+listview {
+    columns: 1;
+    lines: 8;
+    spacing: 5px;
+}
+
+element {
+    orientation: horizontal;
+    padding: 10px 14px;
+    spacing: 14px;
+    border-radius: 9px;
+}
+
+element-icon {
+    size: 28px;
+}
+
+element-text {
+    horizontal-align: 0;
+    vertical-align: 0.5;
+}
+
+configuration {
+    show-icons: true;
+}
+
+mainbox {
+    children: [ message, inputbar, listview ];
+}
+
+message {
+    background-color: transparent;
+    padding: 5px;
+    border: 0px;
+}
+
+textbox {
+    horizontal-align: 0.5;
+    text-color: #83e8f5;
+    font: "MesloLGS Nerd Font 18";
+}
+
+configuration {
+    show-icons: true;
+}
+
+mainbox {
+    children: [ message, inputbar, listview ];
+}
+
+message {
+    background-color: transparent;
+    padding: 5px;
+    border: 0px;
+}
+
+textbox {
+    horizontal-align: 0.5;
+    text-color: #83e8f5;
+    font: "MesloLGS Nerd Font 18";
+}
+
+message {
+    background-color: transparent;
+    padding: 2px;
+    border: 0px;
+}
+
+textbox {
+    horizontal-align: 0.5;
+    text-color: #83e8f5;
+    font: "MesloLGS Nerd Font 9";
+}
+
+mainbox {
+    children: [ icon-tux, inputbar, listview ];
+    spacing: 14px;
+}
+
+icon-tux {
+    filename: "/tmp/void-tux-rofi/tux.svg";
+    size: 32px;
+    expand: false;
+    horizontal-align: 0.5;
+}
+
+/* Remove Tux logo */
+mainbox {
+    children: [ inputbar, listview ];
+    spacing: 14px;
+}
+
+/* Remove Tux logo */
+mainbox {
+    children: [ inputbar, listview ];
+    spacing: 14px;
+}
+
+mainbox {
+    children: [ icon-tux, inputbar, listview ];
+    spacing: 14px;
+}
+
+icon-tux {
+    filename: "/tmp/void-tux-rofi/tux.svg";
+    size: 32px;
+    expand: false;
+    horizontal-align: 0.5;
+}
+
+configuration {
+    show-icons: true;
+}
+
+mainbox {
+    children: [ message, inputbar, listview ];
+}
+
+message {
+    background-color: transparent;
+    padding: 5px;
+    border: 0px;
+}
+
+textbox {
+    horizontal-align: 0.5;
+    text-color: #83e8f5;
+    font: "MesloLGS Nerd Font 18";
+}

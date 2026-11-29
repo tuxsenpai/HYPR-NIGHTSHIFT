@@ -1,0 +1,6 @@
+@theme "~/.config/rofi/themes/tuxsenpai.rasi"
+
+configuration {
+    modi: "drun";
+    show-icons: true;
+}

@@ -1,0 +1,39 @@
+#!/usr/bin/env zsh
+
+mkdir -p "$HOME/.cache/awww"
+
+if ! pgrep -x awww-daemon >/dev/null; then
+    awww-daemon >/dev/null 2>&1 &!
+fi
+
+ready=0
+
+for i in {1..30}; do
+    if awww query >/dev/null 2>&1; then
+        ready=1
+        break
+    fi
+    sleep 0.2
+done
+
+(( ready )) || exit 1
+
+state_file="${XDG_STATE_HOME:-$HOME/.local/state}/voidsignal/current"
+wallpapers=("$HOME"/Pictures/Wallpapers/VoidSignal/*.(png|jpg|jpeg|webp)(N))
+(( ${#wallpapers} )) || exit 1
+wallpaper="$wallpapers[1]"
+
+if [[ -r "$state_file" ]]; then
+    IFS= read -r saved < "$state_file"
+    [[ -f "$saved" ]] && wallpaper="$saved"
+fi
+
+[[ -f "$wallpaper" ]] || exit 1
+
+awww img "$wallpaper" \
+    --resize crop \
+    --filter Lanczos3 \
+    --transition-type grow \
+    --transition-duration 1.2 \
+    --transition-fps 60 \
+    --transition-pos center
