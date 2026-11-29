@@ -16,6 +16,7 @@
     ],
     "modules-right": [
       "group/system",
+      "custom/media",
       "tray"
     ],
     "custom/identity": {
@@ -65,6 +66,17 @@
     "memory": {
       "format": "󰍛  {percentage}%",
       "tooltip": true
+    },
+    "custom/media": {
+      "format": "󰎆  {}",
+      "exec": "~/.config/waybar/custom_modules/media/media-now-playing.sh",
+      "interval": 5,
+      "on-click": "playerctl play-pause",
+      "on-click-right": "playerctl next",
+      "on-click-middle": "playerctl previous",
+      "max-length": 28,
+      "tooltip": false,
+      "exec-if": "playerctl status"
     },
     "tray": {
       "spacing": 8
