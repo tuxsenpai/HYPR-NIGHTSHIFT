@@ -1,6 +1,6 @@
-![NIGHTSHIFT](assets/voidsignal-banner.svg)
+![HYPR -- NIGHTSHIFT](assets/voidsignal-banner.svg)
 
-# TUXSENPAI — NIGHTSHIFT
+# HYPR -- NIGHTSHIFT
 
 A personal Hyprland desktop setup. Dark colours, a few bright accents, and configs I actually use.
 
