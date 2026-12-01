@@ -1,10 +1,10 @@
-![VOID//SIGNAL](assets/voidsignal-banner.svg)
+![NIGHTSHIFT](assets/voidsignal-banner.svg)
 
-# TUXSENPAI — VOID//SIGNAL
+# TUXSENPAI — NIGHTSHIFT
 
 A personal Hyprland desktop setup. Dark colours, a few bright accents, and configs I actually use.
 
-VOID//SIGNAL is where I keep my window-manager setup, Waybar, terminal and shell configs, small scripts, and wallpapers. It is a snapshot of my desktop rather than an installer or a ready-made distribution.
+NIGHTSHIFT is where I keep my window-manager setup, Waybar, terminal and shell configs, small scripts, and wallpapers. It is a snapshot of my desktop rather than an installer or a ready-made distribution.
 
 ## What’s included
 
@@ -77,7 +77,7 @@ cp -a .zshrc "$HOME/.zshrc"
 
 There are two alternatives in `.config/hypr/`:
 
-- `hyprland.lua` is the main configuration used for VOID//SIGNAL.
+- `hyprland.lua` is the main configuration used for NIGHTSHIFT.
 - `hyprland.conf` is a smaller traditional config.
 
 Use the format supported by your Hyprland setup. Don't load both at once. The two files are separate examples and their bindings are not identical.
