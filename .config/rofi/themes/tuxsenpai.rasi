@@ -1,90 +1,220 @@
 * {
     font: "MesloLGS Nerd Font 11";
-    background: #16161c;
-    foreground: #e5e5ed;
-    selected: #292933;
-    active: #83e8f5;
-    urgent: #ff7a90;
-    border-color: #303039;
+    background: #0D0D13;
+    foreground: #EAE7E6;
+    selected: #111219;
+    active: #363747;
+    urgent: #535668;
+    border-color: #11111D;
 }
 
 window {
-    width: 560px;
+    width: 720px;
     border: 1px;
-    border-color: @border-color;
-    border-radius: 14px;
-    background-color: @background;
-    padding: 16px;
+    border-color: #11111D;
+    border-radius: 16px;
+    background-color: #0D0D13;
+    padding: 18px;
 }
 
 mainbox {
     background-color: transparent;
-    spacing: 12px;
+    spacing: 14px;
     children: [inputbar, listview];
 }
 
 inputbar {
-    background-color: #1c1c22;
+    background-color: #15161E;
     border: 1px;
-    border-color: @border-color;
-    border-radius: 9px;
-    padding: 11px 13px;
+    border-color: #11111D;
+    border-radius: 10px;
+    padding: 12px;
     spacing: 10px;
     children: [prompt, entry];
 }
 
 prompt {
-    text-color: @active;
+    text-color: #363747;
     background-color: transparent;
 }
 
 entry {
-    text-color: @foreground;
+    text-color: #EAE7E6;
     background-color: transparent;
     placeholder: "Search applications...";
-    placeholder-color: #777786;
+    placeholder-color: #11111D;
 }
 
 listview {
-    columns: 1;
-    lines: 8;
-    fixed-height: false;
+    columns: 4;
+    lines: 3;
+    fixed-height: true;
     cycle: false;
-    spacing: 4px;
+    spacing: 10px;
     background-color: transparent;
     scrollbar: false;
 }
 
 element {
-    background-color: transparent;
+    background-color: #15161E;
     border: 1px;
-    border-color: transparent;
-    border-radius: 8px;
-    padding: 9px 11px;
-    spacing: 12px;
+    border-color: #11111D;
+    border-radius: 11px;
+    padding: 12px;
+    orientation: vertical;
+    spacing: 8px;
 }
 
 element normal {
-    text-color: #b8b8c7;
+    background-color: #15161E;
+    text-color: #464758;
 }
 
 element selected {
-    background-color: @selected;
-    border-color: @active;
-    text-color: @active;
-}
-
-element urgent {
-    text-color: @urgent;
+    background-color: #111219;
+    border-color: #363747;
+    text-color: #363747;
 }
 
 element-icon {
-    size: 26px;
+    size: 36px;
     background-color: transparent;
 }
 
 element-text {
     background-color: transparent;
     text-color: inherit;
+    horizontal-align: 0.5;
     vertical-align: 0.5;
+}
+
+/* Single-column vertical app list */
+listview {
+    columns: 1;
+    lines: 8;
+    spacing: 5px;
+}
+
+element {
+    orientation: horizontal;
+    padding: 10px 14px;
+    spacing: 14px;
+    border-radius: 9px;
+}
+
+element-icon {
+    size: 28px;
+}
+
+element-text {
+    horizontal-align: 0;
+    vertical-align: 0.5;
+}
+
+configuration {
+    show-icons: true;
+}
+
+mainbox {
+    children: [ message, inputbar, listview ];
+}
+
+message {
+    background-color: transparent;
+    padding: 5px;
+    border: 0px;
+}
+
+textbox {
+    horizontal-align: 0.5;
+    text-color: #363747;
+    font: "MesloLGS Nerd Font 18";
+}
+
+configuration {
+    show-icons: true;
+}
+
+mainbox {
+    children: [ message, inputbar, listview ];
+}
+
+message {
+    background-color: transparent;
+    padding: 5px;
+    border: 0px;
+}
+
+textbox {
+    horizontal-align: 0.5;
+    text-color: #363747;
+    font: "MesloLGS Nerd Font 18";
+}
+
+message {
+    background-color: transparent;
+    padding: 2px;
+    border: 0px;
+}
+
+textbox {
+    horizontal-align: 0.5;
+    text-color: #363747;
+    font: "MesloLGS Nerd Font 9";
+}
+
+mainbox {
+    children: [ icon-tux, inputbar, listview ];
+    spacing: 14px;
+}
+
+icon-tux {
+    filename: "/tmp/void-tux-rofi/tux.svg";
+    size: 32px;
+    expand: false;
+    horizontal-align: 0.5;
+}
+
+/* Remove Tux logo */
+mainbox {
+    children: [ inputbar, listview ];
+    spacing: 14px;
+}
+
+/* Remove Tux logo */
+mainbox {
+    children: [ inputbar, listview ];
+    spacing: 14px;
+}
+
+mainbox {
+    children: [ icon-tux, inputbar, listview ];
+    spacing: 14px;
+}
+
+icon-tux {
+    filename: "/tmp/void-tux-rofi/tux.svg";
+    size: 32px;
+    expand: false;
+    horizontal-align: 0.5;
+}
+
+configuration {
+    show-icons: true;
+}
+
+mainbox {
+    children: [ message, inputbar, listview ];
+}
+
+message {
+    background-color: transparent;
+    padding: 5px;
+    border: 0px;
+}
+
+textbox {
+    horizontal-align: 0.5;
+    text-color: #363747;
+    font: "MesloLGS Nerd Font 18";
 }

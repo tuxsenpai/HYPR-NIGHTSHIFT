@@ -1,0 +1,217 @@
+#!/usr/bin/env zsh
+setopt pipefail
+
+state="${XDG_STATE_HOME:-$HOME/.local/state}/voidsignal"
+templates="$state/templates"
+tmp="$state/generated"
+source "$state/palette.zsh" || exit 1
+
+mkdir -p "$tmp"
+
+for name in waybar.css rofi.rasi ghostty mako; do
+    [[ -s "$templates/$name.base" ]] || {
+        print -u2 "Missing template: $name.base"
+        exit 1
+    }
+done
+
+replace() {
+    local file="$1" old="$2" new="$3"
+    OLD="$old" NEW="$new" perl -pi -e \
+        's/\Q$ENV{OLD}\E/$ENV{NEW}/ig' "$file"
+}
+
+# Generate from clean templates
+cp "$templates/waybar.css.base" "$tmp/styles.css"
+cp "$templates/rofi.rasi.base" "$tmp/tuxsenpai.rasi"
+cp "$templates/ghostty.base" "$tmp/config.ghostty"
+cp "$templates/mako.base" "$tmp/config"
+
+# Waybar
+w="$tmp/styles.css"
+for pair in \
+    '#0b0d14:VS_BG' '#171b29:VS_SURFACE' \
+    '#7dcfff:VS_CYAN' '#7aa2f7:VS_BLUE' \
+    '#bb9af7:VS_MAGENTA' '#9ece6a:VS_GREEN' \
+    '#e0af68:VS_YELLOW' '#c0caf5:VS_FG' \
+    '#565f89:VS_MUTED' '#292e42:VS_BORDER'
+do
+    old="${pair%%:*}"
+    var="${pair#*:}"
+    replace "$w" "$old" "${(P)var}"
+done
+
+# Rofi
+r="$tmp/tuxsenpai.rasi"
+for pair in \
+    '#16161c:VS_BG' '#1c1c22:VS_SURFACE' \
+    '#292933:VS_BORDER' '#303039:VS_MUTED' \
+    '#e5e5ed:VS_FG' '#b8b8c7:VS_SECONDARY' \
+    '#777786:VS_MUTED' '#83e8f5:VS_ACCENT' \
+    '#ff7a90:VS_RED'
+do
+    old="${pair%%:*}"
+    var="${pair#*:}"
+    replace "$r" "$old" "${(P)var}"
+done
+
+# Ghostty: colour settings
+g="$tmp/config.ghostty"
+for pair in \
+    '10121c:VS_BG' 'c0caf5:VS_FG' \
+    '7dcfff:VS_CYAN' '292e42:VS_BORDER' \
+    '15161e:VS_BG' 'f7768e:VS_RED' \
+    '9ece6a:VS_GREEN' 'e0af68:VS_YELLOW' \
+    '7aa2f7:VS_BLUE' 'bb9af7:VS_MAGENTA' \
+    'a9b1d6:VS_SECONDARY' '414868:VS_MUTED' \
+    'ff899d:VS_RED' 'b9f27c:VS_GREEN' \
+    'ffca7a:VS_YELLOW' '8db0ff:VS_BLUE' \
+    'c7a0ff:VS_MAGENTA' 'a3e3ff:VS_CYAN'
+do
+    old="${pair%%:*}"
+    var="${pair#*:}"
+    replace "$g" "$old" "${(P)var#\#}"
+done
+
+# Ghostty: all 16 ANSI palette entries
+termcolors=(
+    "$VS_BLACK" "$VS_RED" "$VS_GREEN" "$VS_YELLOW"
+    "$VS_BLUE" "$VS_MAGENTA" "$VS_CYAN" "$VS_SECONDARY"
+    "$VS_MUTED" "$VS_RED" "$VS_GREEN" "$VS_YELLOW"
+    "$VS_BLUE" "$VS_MAGENTA" "$VS_CYAN" "$VS_WHITE"
+)
+
+: > "$tmp/ghostty.new"
+while IFS= read -r line || [[ -n "$line" ]]; do
+    if [[ "$line" =~ '^palette[[:space:]]*=[[:space:]]*([0-9]+)=' ]]; then
+        index=$match[1]
+        slot=$(( index + 1 ))
+        print -r -- "palette = $index=${termcolors[$slot]}" >> "$tmp/ghostty.new"
+    else
+        print -r -- "$line" >> "$tmp/ghostty.new"
+    fi
+done < "$g"
+mv "$tmp/ghostty.new" "$g"
+
+# Mako
+m="$tmp/config"
+replace "$m" '#0b0d14' "$VS_BG"
+replace "$m" '#c0caf5' "$VS_FG"
+replace "$m" '#7dcfff' "$VS_ACCENT"
+replace "$m" '#bb9af7' "$VS_SECONDARY"
+
+# Generate wallpaper-matched GTK3 and GTK4 styles
+gtk3="$HOME/.config/gtk-3.0/gtk.css"
+gtk4="$HOME/.config/gtk-4.0/gtk.css"
+
+for css in "$gtk3" "$gtk4"; do
+    cat > "$css" <<CSS
+@define-color theme_bg_color $VS_BG;
+@define-color theme_base_color $VS_SURFACE;
+@define-color theme_fg_color $VS_FG;
+@define-color theme_text_color $VS_FG;
+@define-color theme_selected_bg_color $VS_ACCENT;
+@define-color theme_selected_fg_color $VS_FG;
+@define-color borders $VS_BORDER;
+@define-color accent_color $VS_ACCENT;
+@define-color accent_bg_color $VS_ACCENT;
+@define-color accent_fg_color $VS_FG;
+
+window, dialog {
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+}
+
+button {
+    background-color: @theme_base_color;
+    color: @theme_fg_color;
+    border-color: @borders;
+}
+
+entry, textview, list, row {
+    background-color: @theme_base_color;
+    color: @theme_text_color;
+}
+
+selection {
+    background-color: @theme_selected_bg_color;
+    color: @theme_selected_fg_color;
+}
+CSS
+done
+
+# Generate Qt6ct colour scheme
+qtcolor() {
+    print -r -- "#ff${1#\#}"
+}
+
+qt_bg="$(qtcolor "$VS_BG")"
+qt_surface="$(qtcolor "$VS_SURFACE")"
+qt_fg="$(qtcolor "$VS_FG")"
+qt_accent="$(qtcolor "$VS_ACCENT")"
+qt_border="$(qtcolor "$VS_BORDER")"
+qt_muted="$(qtcolor "$VS_MUTED")"
+
+qt_colors=(
+    "$qt_bg" "$qt_fg" "$qt_surface" "$qt_border"
+    "$qt_surface" "$qt_fg" "$qt_fg" "$qt_surface"
+    "$qt_fg" "$qt_accent" "$qt_accent" "$qt_accent"
+    "$qt_fg" "$qt_surface" "$qt_accent" "$qt_fg"
+    "$qt_muted" "$qt_bg" "$qt_muted" "$qt_bg"
+    "#80000000"
+)
+
+qt_line="${(j:, :)qt_colors}"
+
+mkdir -p "$HOME/.config/qt6ct/colors"
+{
+    print '[ColorScheme]'
+    print "active_colors=$qt_line"
+    print "disabled_colors=$qt_line"
+    print "inactive_colors=$qt_line"
+} > "$HOME/.config/qt6ct/colors/voidsignal.conf"
+
+# Point Qt6ct to generated scheme
+QT_SCHEME="$HOME/.config/qt6ct/colors/voidsignal.conf" \
+perl -0pi -e 's|^color_scheme_path=.*$|color_scheme_path=$ENV{QT_SCHEME}|m' \
+    "$HOME/.config/qt6ct/qt6ct.conf"
+# Validate palette syntax and Ghostty palette entries
+zsh -n "$state/palette.zsh" || exit 1
+
+if grep -nE '^palette = [0-9]+=$' "$g"; then
+    print -u2 "Invalid Ghostty palette; live configs unchanged."
+    exit 1
+fi
+
+# Install validated configs
+cp "$w" "$HOME/.config/waybar/styles.css"
+cp "$r" "$HOME/.config/rofi/themes/tuxsenpai.rasi"
+cp "$g" "$HOME/.config/ghostty/config.ghostty"
+cp "$m" "$HOME/.config/mako/config"
+
+
+# Apply wallpaper-matched Hyprland borders
+border_config="$HOME/.config/hypr/hyprland.lua"
+
+VS_ACCENT_HEX="${VS_ACCENT#\#}"
+VS_SECONDARY_HEX="${VS_SECONDARY#\#}"
+VS_BORDER_HEX="${VS_BORDER#\#}"
+
+VS_ACCENT_HEX="$VS_ACCENT_HEX" \
+VS_SECONDARY_HEX="$VS_SECONDARY_HEX" \
+VS_BORDER_HEX="$VS_BORDER_HEX" \
+perl -0pi -e '
+s/active_border = \{ colors = \{ "[^"]+", "[^"]+" \}, angle = 45 \},/active_border = { colors = { "rgba($ENV{VS_ACCENT_HEX}ee)", "rgba($ENV{VS_SECONDARY_HEX}ee)" }, angle = 45 },/;
+s/inactive_border = "rgba\([^"]+\)",/inactive_border = "rgba($ENV{VS_BORDER_HEX}aa)",/;
+' "$border_config" || exit 1
+
+# DYNAMIC QT SESSION ENVIRONMENT
+dbus-update-activation-environment --systemd QT_QPA_PLATFORMTHEME=qt6ct >/dev/null 2>&1
+
+# Reload desktop components once
+hyprctl reload >/dev/null || exit 1
+pkill -SIGUSR2 waybar 2>/dev/null
+makoctl reload 2>/dev/null
+pkill -USR2 -x ghostty 2>/dev/null
+
+print "Wallpaper theme applied successfully."

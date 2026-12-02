@@ -1,12 +1,12 @@
-@define-color void #0b0d14;
-@define-color panel #171b29;
-@define-color cyan #7dcfff;
-@define-color blue #7aa2f7;
-@define-color violet #bb9af7;
-@define-color green #9ece6a;
-@define-color orange #e0af68;
-@define-color white #c0caf5;
-@define-color muted #565f89;
+@define-color void #0D0D13;
+@define-color panel #15161E;
+@define-color cyan #C9CBD7;
+@define-color blue #717589;
+@define-color violet #ADB2CC;
+@define-color green #9295AA;
+@define-color orange #636578;
+@define-color white #EAE7E6;
+@define-color muted #11111D;
 
 * {
     font-family: "JetBrainsMono Nerd Font";
@@ -54,13 +54,13 @@ window#waybar {
 
 #workspaces button:hover {
     color: @cyan;
-    background: #292e42;
+    background: #111219;
 }
 
 #clock {
     color: @white;
     background: @panel;
-    border: 1px solid #292e42;
+    border: 1px solid #111219;
     padding: 0 18px;
     margin: 4px 0;
     border-radius: 10px;
@@ -69,7 +69,7 @@ window#waybar {
 
 #group-system {
     background: @panel;
-    border: 1px solid #292e42;
+    border: 1px solid #111219;
     border-radius: 11px;
     padding: 0 5px;
     margin: 4px 8px 4px 0;
@@ -91,7 +91,7 @@ window#waybar {
 
 #tray {
     background: @panel;
-    border: 1px solid #292e42;
+    border: 1px solid #111219;
     border-radius: 10px;
     padding: 0 10px;
     margin: 4px 0;

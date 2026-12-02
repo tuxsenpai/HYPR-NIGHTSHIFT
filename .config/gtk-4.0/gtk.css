@@ -1,0 +1,31 @@
+@define-color theme_bg_color #0D0D13;
+@define-color theme_base_color #15161E;
+@define-color theme_fg_color #EAE7E6;
+@define-color theme_text_color #EAE7E6;
+@define-color theme_selected_bg_color #363747;
+@define-color theme_selected_fg_color #EAE7E6;
+@define-color borders #111219;
+@define-color accent_color #363747;
+@define-color accent_bg_color #363747;
+@define-color accent_fg_color #EAE7E6;
+
+window, dialog {
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+}
+
+button {
+    background-color: @theme_base_color;
+    color: @theme_fg_color;
+    border-color: @borders;
+}
+
+entry, textview, list, row {
+    background-color: @theme_base_color;
+    color: @theme_text_color;
+}
+
+selection {
+    background-color: @theme_selected_bg_color;
+    color: @theme_selected_fg_color;
+}

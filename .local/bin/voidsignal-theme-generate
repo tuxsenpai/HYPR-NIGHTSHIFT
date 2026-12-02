@@ -1,0 +1,67 @@
+#!/usr/bin/env zsh
+setopt pipefail
+
+wallpaper="${1:-}"
+state="${XDG_STATE_HOME:-$HOME/.local/state}/voidsignal"
+
+if [[ -z "$wallpaper" ]]; then
+    state_file="$state/current"
+    [[ -r "$state_file" ]] && IFS= read -r wallpaper < "$state_file"
+fi
+
+[[ -r "$wallpaper" ]] || {
+    print -u2 "ERROR: Wallpaper not found: $wallpaper"
+    exit 1
+}
+
+mkdir -p "$state"
+
+colors=("${(@f)$(magick "$wallpaper" -resize 160x160\! -colors 16 \
+    -format '%c' histogram:info:- |
+    sort -nr |
+    sed -nE 's/.*#([[:xdigit:]]{6})[[:xdigit:]]*.*/#\1/p' |
+    awk '!seen[$0]++' |
+    head -n 16)}")
+
+(( ${#colors} >= 8 )) || {
+    print -u2 "ERROR: Could not extract enough colours."
+    exit 1
+}
+
+darken() {
+    local -a rgb
+    rgb=("${(@s: :)$(magick "xc:$1" -evaluate Multiply 0.55 \
+        -format '%[fx:round(255*r)] %[fx:round(255*g)] %[fx:round(255*b)]' info:)}")
+    printf '#%02X%02X%02X' "$rgb[1]" "$rgb[2]" "$rgb[3]"
+}
+
+bg=$(darken "${colors[1]}")
+surface=$(darken "${colors[2]}")
+border=$(darken "${colors[3]}")
+
+palette="$state/palette.zsh"
+
+{
+    print "typeset -g VS_BG='$bg'"
+    print "typeset -g VS_SURFACE='$surface'"
+    print "typeset -g VS_ACCENT='${colors[4]}'"
+    print "typeset -g VS_SECONDARY='${colors[5]}'"
+    print "typeset -g VS_MUTED='${colors[6]}'"
+    print "typeset -g VS_FG='#EAE7E6'"
+    print "typeset -g VS_BLACK='$bg'"
+    print "typeset -g VS_RED='${colors[7]}'"
+    print "typeset -g VS_GREEN='${colors[8]}'"
+    print "typeset -g VS_YELLOW='${colors[9]}'"
+    print "typeset -g VS_BLUE='${colors[10]}'"
+    print "typeset -g VS_MAGENTA='${colors[11]}'"
+    print "typeset -g VS_CYAN='${colors[12]}'"
+    print "typeset -g VS_WHITE='#EAE7E6'"
+    print "typeset -g VS_BORDER='$border'"
+} > "$palette"
+
+print "\nWallpaper: $wallpaper"
+print "\n===== GENERATED PALETTE ====="
+cat "$palette"
+
+print "\n===== SYNTAX TEST ====="
+zsh -n "$palette" && print "Palette syntax: OK"

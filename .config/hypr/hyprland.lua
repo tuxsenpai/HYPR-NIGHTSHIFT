@@ -14,12 +14,18 @@
 ------------------
 
 -- See https://wiki.hypr.land/configuring/core/monitors/
+hl.monitor({
+  output = "HDMI-A-1",
+  mode = "preferred",
+  position = "auto",
+  scale = "auto",
+})
+
 ---------------------
 ---- MY PROGRAMS ----
 ---------------------
 
 -- Set programs that you use
-local home = os.getenv("HOME") or "."
 local terminal = "ghostty"
 local fileManager = "ghostty -e yazi"
 local browser = "chrome"
@@ -37,9 +43,9 @@ local runner = "rofi -show run"
 
 hl.on("hyprland.start", function()
   hl.exec_cmd("mako")
-  hl.exec_cmd("waybar -c " .. home .. "/.config/waybar/config.jsonc -s " .. home .. "/.config/waybar/styles.css")
+  hl.exec_cmd("waybar -c /home/tuxsenpai/.config/waybar/config.jsonc -s /home/tuxsenpai/.config/waybar/styles.css")
   hl.exec_cmd("playerctld daemon")
-  hl.exec_cmd(home .. "/.local/bin/voidsignal-wallpaper-start")
+  hl.exec_cmd("/home/tuxsenpai/.local/bin/voidsignal-wallpaper-start")
   hl.exec_cmd("cursor-clip --daemon")
   --  hl.exec_cmd("hyprpaper & firefox")
 end)
@@ -52,6 +58,7 @@ end)
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
 -----------------------
 ----- PERMISSIONS -----
@@ -84,8 +91,8 @@ hl.config({
     border_size = 2,
 
     col = {
-      active_border = { colors = { "rgba(b7a1ffee)", "rgba(8be9fdee)" }, angle = 45 },
-      inactive_border = "rgba(595959aa)",
+      active_border = { colors = { "rgba(363747ee)", "rgba(464758ee)" }, angle = 45 },
+      inactive_border = "rgba(111219aa)",
     },
 
     -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -267,7 +274,7 @@ hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(launcher))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("cursor-clip"))
 hl.bind("ALT + SPACE", hl.dsp.exec_cmd(runner))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprsnap area"))
-hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(home .. "/.local/bin/voidsignal-wallpaper-next"))
+hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("/home/tuxsenpai/.local/bin/voidsignal-wallpaper-next"))
 hl.bind(mainMod .. " + ESCAPE", hl.dsp.exec_cmd("wlogout"))
 local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 
@@ -391,3 +398,15 @@ hl.window_rule({
   move = "20 monitor_h-120",
   float = true,
 })
+
+-- Cursor Theme
+hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
+hl.env("XCURSOR_SIZE", "30")
+hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Ice")
+hl.env("HYPRCURSOR_SIZE", "30")
+
+-- Cursor Theme
+hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
+hl.env("XCURSOR_SIZE", "30")
+hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Ice")
+hl.env("HYPRCURSOR_SIZE", "30")

@@ -1,34 +1,34 @@
 font-family = MesloLGS Nerd Font
 font-size = 13
 
-background = 10121c
-foreground = c0caf5
+background = 0D0D13
+foreground = EAE7E6
 background-opacity = 0.96
 
-cursor-color = 7dcfff
-cursor-text = 10121c
+cursor-color = C9CBD7
+cursor-text = 0D0D13
 cursor-style = bar
 cursor-style-blink = false
 
-selection-background = 292e42
-selection-foreground = c0caf5
+selection-background = 111219
+selection-foreground = EAE7E6
 
-palette = 0=#15161e
-palette = 1=#f7768e
-palette = 2=#9ece6a
-palette = 3=#e0af68
-palette = 4=#7aa2f7
-palette = 5=#bb9af7
-palette = 6=#7dcfff
-palette = 7=#a9b1d6
-palette = 8=#414868
-palette = 9=#ff899d
-palette = 10=#b9f27c
-palette = 11=#ffca7a
-palette = 12=#8db0ff
-palette = 13=#c7a0ff
-palette = 14=#a3e3ff
-palette = 15=#c0caf5
+palette = 0=#0D0D13
+palette = 1=#535668
+palette = 2=#9295AA
+palette = 3=#636578
+palette = 4=#717589
+palette = 5=#ADB2CC
+palette = 6=#C9CBD7
+palette = 7=#464758
+palette = 8=#11111D
+palette = 9=#535668
+palette = 10=#9295AA
+palette = 11=#636578
+palette = 12=#717589
+palette = 13=#ADB2CC
+palette = 14=#C9CBD7
+palette = 15=#EAE7E6
 
 window-padding-x = 20
 window-padding-y = 17
