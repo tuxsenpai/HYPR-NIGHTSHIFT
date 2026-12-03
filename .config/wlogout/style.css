@@ -1,0 +1,51 @@
+* {
+    background-image: none;
+    box-shadow: none;
+    outline: none;
+}
+
+window {
+    background-color: transparent;
+}
+
+button {
+    min-width: 112px;
+    min-height: 104px;
+    margin: 4px;
+    padding: 8px;
+
+    border: 1px solid alpha(#666457, 0.65);
+    border-radius: 18px;
+
+    background-color: alpha(#2D2B28, 0.90);
+    background-repeat: no-repeat;
+    background-position: center 30%;
+    background-size: 56px 56px;
+
+    color: #EAE7E6;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+button:hover,
+button:focus {
+    background-color: alpha(#666457, 0.90);
+    border-color: #666457;
+    color: #191918;
+}
+
+#lock {
+    background-image: image(url("/home/tuxsenpai/.config/wlogout/icons/tails.svg"));
+}
+
+#logout {
+    background-image: image(url("/home/tuxsenpai/.config/wlogout/icons/debian.svg"));
+}
+
+#shutdown {
+    background-image: image(url("/home/tuxsenpai/.config/wlogout/icons/arch.svg"));
+}
+
+#reboot {
+    background-image: image(url("/home/tuxsenpai/.config/wlogout/icons/gentoo.svg"));
+}
